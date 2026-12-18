@@ -1,6 +1,7 @@
 # =========================
 # GitHub Copilot
 # =========================
+HOST-SUFFIX,github.com,AI
 HOST-SUFFIX,githubcopilot.com,AI
 HOST,copilot-proxy.githubusercontent.com,AI
 
