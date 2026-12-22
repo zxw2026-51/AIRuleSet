@@ -5,4 +5,10 @@
 - 请在 Quantumult X 中创建同名策略组。
 - 订阅本规则时不要设置 `force-policy`，否则三个策略名会被覆盖。
 
+`ai_rules.clash.yaml` 是 mihomo（Clash Meta）配置片段，包含三个同名策略组和分流规则，不支持原版 Clash。
+
+- 使用前需添加节点（`proxies` 或 `proxy-providers`），或将 `proxy-groups` 和 `rules` 合并进已有配置。
+- 合并时删除末尾的 `MATCH,DIRECT`，并把规则放在原有规则之前。
+- 修改规则时请同步更新两个文件。
+
 部分域名参考 [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules)。
