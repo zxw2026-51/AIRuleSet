@@ -1,28 +1,90 @@
 # =========================
 # GitHub Copilot
 # =========================
-HOST-SUFFIX,github.com,AI
-HOST-SUFFIX,githubcopilot.com,AI
-HOST,copilot-proxy.githubusercontent.com,AI
+HOST-SUFFIX,github.com,Copilot
+HOST-SUFFIX,githubcopilot.com,Copilot
+HOST-SUFFIX,githubusercontent.com,Copilot
+HOST-SUFFIX,githubassets.com,Copilot
+HOST,default.exp-tas.com,Copilot
+HOST-WILDCARD,production-copilot-host*.webpubsub.azure.com,Copilot
 
 
 # =========================
 # OpenAI / ChatGPT
 # =========================
-HOST-SUFFIX,chatgpt.com,AI
-HOST-SUFFIX,auth.openai.com,AI
-HOST-SUFFIX,oaistatic.com,AI
-HOST-SUFFIX,oaiusercontent.com,AI
-HOST-SUFFIX,openai.com,AI
-HOST,challenges.cloudflare.com,AI
-HOST-SUFFIX,oaistatsig.com,AI
+HOST-SUFFIX,openai.com,OpenAI
+HOST-SUFFIX,openai.org,OpenAI
+HOST-SUFFIX,openaifoundation.org,OpenAI
+HOST-SUFFIX,chatgpt.com,OpenAI
+HOST-SUFFIX,chatgpt.site,OpenAI
+HOST-SUFFIX,chat.com,OpenAI
+HOST-SUFFIX,sora.com,OpenAI
+HOST-SUFFIX,searchgpt.com,OpenAI
+HOST-SUFFIX,crixet.com,OpenAI
+HOST-SUFFIX,oaistatic.com,OpenAI
+HOST-SUFFIX,oaiusercontent.com,OpenAI
+HOST-SUFFIX,oaistatsig.com,OpenAI
+HOST-SUFFIX,openaimerge.com,OpenAI
+
+# Voice / Realtime
+HOST-SUFFIX,chatgpt.livekit.cloud,OpenAI
+HOST-SUFFIX,host.livekit.cloud,OpenAI
+HOST-SUFFIX,turn.livekit.cloud,OpenAI
+HOST-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com,OpenAI
+
+# Login / Verification
+HOST,challenges.cloudflare.com,OpenAI
+HOST,openai-api.arkoselabs.com,OpenAI
+HOST,cdn.workos.com,OpenAI
+HOST,setup.workos.com,OpenAI
+HOST,forwarder.workos.com,OpenAI
+HOST,frontend-apps-multi-region.workos.com,OpenAI
+HOST,images.workoscdn.com,OpenAI
+HOST,workos.imgix.net,OpenAI
+
+# Assets / Telemetry
+HOST,openaiassets.blob.core.windows.net,OpenAI
+HOST,openaicomproductionae4b.blob.core.windows.net,OpenAI
+HOST,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,OpenAI
+HOST,production-openaicom-storage.azureedge.net,OpenAI
+HOST-SUFFIX,openaiapi-site.azureedge.net,OpenAI
+HOST-SUFFIX,openaicom.imgix.net,OpenAI
+HOST,o33249.ingest.sentry.io,OpenAI
+HOST,o33249.ingest.us.sentry.io,OpenAI
+HOST,o207216.ingest.sentry.io,OpenAI
+HOST,o207216.ingest.us.sentry.io,OpenAI
+
+# Network
+IP-CIDR,199.47.142.0/23,OpenAI,no-resolve
+IP-CIDR,24.199.123.28/32,OpenAI,no-resolve
+IP-CIDR,64.23.132.171/32,OpenAI,no-resolve
+IP6-CIDR,2604:f20::/32,OpenAI,no-resolve
+IP-ASN,401518,OpenAI,no-resolve
 
 # =========================
 # Claude
 # =========================
-HOST-SUFFIX,anthropic.com,AI
-HOST-SUFFIX,claude.ai,AI
-HOST-SUFFIX,claude.app,AI
-HOST-SUFFIX,claude.com,AI
-HOST-SUFFIX,claudeusercontent.com,AI
-HOST,anthropic.auth0.com,AI
+HOST-SUFFIX,anthropic.com,Claude
+HOST-SUFFIX,anthropic.com.cn,Claude
+HOST-SUFFIX,claude.ai,Claude
+HOST-SUFFIX,claude.app,Claude
+HOST-SUFFIX,claude.com,Claude
+HOST-SUFFIX,claude.new,Claude
+HOST-SUFFIX,claude.site,Claude
+HOST-SUFFIX,clau.de,Claude
+HOST-SUFFIX,claudeusercontent.com,Claude
+HOST-SUFFIX,claudemcpcontent.com,Claude
+HOST-SUFFIX,claudemcpclient.com,Claude
+HOST-SUFFIX,claudepages.dev,Claude
+HOST-SUFFIX,claudestudio.com,Claude
+HOST-SUFFIX,antspace.dev,Claude
+HOST-SUFFIX,modelcontextprotocol.io,Claude
+HOST-SUFFIX,modelcontextprotocol.com,Claude
+HOST-SUFFIX,modelcontextprotocol.net,Claude
+HOST-SUFFIX,modelcontextprotocol.org,Claude
+HOST,anthropic.auth0.com,Claude
+
+# Network
+IP-CIDR,160.79.104.0/21,Claude,no-resolve
+IP6-CIDR,2607:6bc0::/32,Claude,no-resolve
+IP-ASN,399358,Claude,no-resolve
