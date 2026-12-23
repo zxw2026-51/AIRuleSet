@@ -1,4 +1,4 @@
-# AI 分流配置（mihomo / Clash Meta），规则与 ai_rules.qx.list 一致
+# AI 分流配置（mihomo / Clash Meta >= v1.19.1），规则与 ai_rules.qx.list 一致
 # 节点需自行添加：填写 proxies，或启用下面的 proxy-providers
 #
 # proxy-providers:
@@ -19,93 +19,110 @@ proxy-groups:
     type: select
     include-all: true
 
-rules:
+rule-providers:
   # =========================
   # GitHub Copilot
   # =========================
-  - DOMAIN-SUFFIX,github.com,COPILOT
-  - DOMAIN-SUFFIX,githubcopilot.com,COPILOT
-  - DOMAIN-SUFFIX,githubusercontent.com,COPILOT
-  - DOMAIN-SUFFIX,githubassets.com,COPILOT
-  - DOMAIN,default.exp-tas.com,COPILOT
-  - DOMAIN-REGEX,^production-copilot-host.*\.webpubsub\.azure\.com$,COPILOT
+  copilot:
+    type: inline
+    behavior: classical
+    payload:
+      - DOMAIN-SUFFIX,github.com
+      - DOMAIN-SUFFIX,githubcopilot.com
+      - DOMAIN-SUFFIX,githubusercontent.com
+      - DOMAIN-SUFFIX,githubassets.com
+      - DOMAIN,default.exp-tas.com
+      - DOMAIN-REGEX,^production-copilot-host.*\.webpubsub\.azure\.com$
 
   # =========================
   # OpenAI / ChatGPT
   # =========================
-  - DOMAIN-SUFFIX,openai.com,OPENAI
-  - DOMAIN-SUFFIX,openai.org,OPENAI
-  - DOMAIN-SUFFIX,openaifoundation.org,OPENAI
-  - DOMAIN-SUFFIX,chatgpt.com,OPENAI
-  - DOMAIN-SUFFIX,chatgpt.site,OPENAI
-  - DOMAIN-SUFFIX,chat.com,OPENAI
-  - DOMAIN-SUFFIX,sora.com,OPENAI
-  - DOMAIN-SUFFIX,searchgpt.com,OPENAI
-  - DOMAIN-SUFFIX,crixet.com,OPENAI
-  - DOMAIN-SUFFIX,oaistatic.com,OPENAI
-  - DOMAIN-SUFFIX,oaiusercontent.com,OPENAI
-  - DOMAIN-SUFFIX,oaistatsig.com,OPENAI
-  - DOMAIN-SUFFIX,openaimerge.com,OPENAI
+  openai:
+    type: inline
+    behavior: classical
+    payload:
+      - DOMAIN-SUFFIX,openai.com
+      - DOMAIN-SUFFIX,openai.org
+      - DOMAIN-SUFFIX,openaifoundation.org
+      - DOMAIN-SUFFIX,chatgpt.com
+      - DOMAIN-SUFFIX,chatgpt.site
+      - DOMAIN-SUFFIX,chat.com
+      - DOMAIN-SUFFIX,sora.com
+      - DOMAIN-SUFFIX,searchgpt.com
+      - DOMAIN-SUFFIX,crixet.com
+      - DOMAIN-SUFFIX,oaistatic.com
+      - DOMAIN-SUFFIX,oaiusercontent.com
+      - DOMAIN-SUFFIX,oaistatsig.com
+      - DOMAIN-SUFFIX,openaimerge.com
 
-  # Voice / Realtime
-  - DOMAIN-SUFFIX,chatgpt.livekit.cloud,OPENAI
-  - DOMAIN-SUFFIX,host.livekit.cloud,OPENAI
-  - DOMAIN-SUFFIX,turn.livekit.cloud,OPENAI
-  - DOMAIN-REGEX,^chatgpt-async-webps-prod-.*\.webpubsub\.azure\.com$,OPENAI
+      # Voice / Realtime
+      - DOMAIN-SUFFIX,chatgpt.livekit.cloud
+      - DOMAIN-SUFFIX,host.livekit.cloud
+      - DOMAIN-SUFFIX,turn.livekit.cloud
+      - DOMAIN-REGEX,^chatgpt-async-webps-prod-.*\.webpubsub\.azure\.com$
 
-  # Login / Verification
-  - DOMAIN,challenges.cloudflare.com,OPENAI
-  - DOMAIN,openai-api.arkoselabs.com,OPENAI
-  - DOMAIN,cdn.workos.com,OPENAI
-  - DOMAIN,setup.workos.com,OPENAI
-  - DOMAIN,forwarder.workos.com,OPENAI
-  - DOMAIN,frontend-apps-multi-region.workos.com,OPENAI
-  - DOMAIN,images.workoscdn.com,OPENAI
-  - DOMAIN,workos.imgix.net,OPENAI
+      # Login / Verification
+      - DOMAIN,challenges.cloudflare.com
+      - DOMAIN,openai-api.arkoselabs.com
+      - DOMAIN,cdn.workos.com
+      - DOMAIN,setup.workos.com
+      - DOMAIN,forwarder.workos.com
+      - DOMAIN,frontend-apps-multi-region.workos.com
+      - DOMAIN,images.workoscdn.com
+      - DOMAIN,workos.imgix.net
 
-  # Assets / Telemetry
-  - DOMAIN,openaiassets.blob.core.windows.net,OPENAI
-  - DOMAIN,openaicomproductionae4b.blob.core.windows.net,OPENAI
-  - DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,OPENAI
-  - DOMAIN,production-openaicom-storage.azureedge.net,OPENAI
-  - DOMAIN-SUFFIX,openaiapi-site.azureedge.net,OPENAI
-  - DOMAIN-SUFFIX,openaicom.imgix.net,OPENAI
-  - DOMAIN,o33249.ingest.sentry.io,OPENAI
-  - DOMAIN,o33249.ingest.us.sentry.io,OPENAI
-  - DOMAIN,o207216.ingest.sentry.io,OPENAI
-  - DOMAIN,o207216.ingest.us.sentry.io,OPENAI
+      # Assets / Telemetry
+      - DOMAIN,openaiassets.blob.core.windows.net
+      - DOMAIN,openaicomproductionae4b.blob.core.windows.net
+      - DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
+      - DOMAIN,production-openaicom-storage.azureedge.net
+      - DOMAIN-SUFFIX,openaiapi-site.azureedge.net
+      - DOMAIN-SUFFIX,openaicom.imgix.net
+      - DOMAIN,o33249.ingest.sentry.io
+      - DOMAIN,o33249.ingest.us.sentry.io
+      - DOMAIN,o207216.ingest.sentry.io
+      - DOMAIN,o207216.ingest.us.sentry.io
 
-  # Network
-  - IP-CIDR,199.47.142.0/23,OPENAI,no-resolve
-  - IP-CIDR,24.199.123.28/32,OPENAI,no-resolve
-  - IP-CIDR,64.23.132.171/32,OPENAI,no-resolve
-  - IP-CIDR6,2604:f20::/32,OPENAI,no-resolve
-  - IP-ASN,401518,OPENAI,no-resolve
+      # Network
+      - IP-CIDR,199.47.142.0/23,no-resolve
+      - IP-CIDR,24.199.123.28/32,no-resolve
+      - IP-CIDR,64.23.132.171/32,no-resolve
+      - IP-CIDR6,2604:f20::/32,no-resolve
+      - IP-ASN,401518,no-resolve
 
   # =========================
   # Claude
   # =========================
-  - DOMAIN-SUFFIX,anthropic.com,CLAUDE
-  - DOMAIN-SUFFIX,anthropic.com.cn,CLAUDE
-  - DOMAIN-SUFFIX,claude.ai,CLAUDE
-  - DOMAIN-SUFFIX,claude.app,CLAUDE
-  - DOMAIN-SUFFIX,claude.com,CLAUDE
-  - DOMAIN-SUFFIX,claude.new,CLAUDE
-  - DOMAIN-SUFFIX,claude.site,CLAUDE
-  - DOMAIN-SUFFIX,clau.de,CLAUDE
-  - DOMAIN-SUFFIX,claudeusercontent.com,CLAUDE
-  - DOMAIN-SUFFIX,claudemcpcontent.com,CLAUDE
-  - DOMAIN-SUFFIX,claudemcpclient.com,CLAUDE
-  - DOMAIN-SUFFIX,claudepages.dev,CLAUDE
-  - DOMAIN-SUFFIX,claudestudio.com,CLAUDE
-  - DOMAIN-SUFFIX,antspace.dev,CLAUDE
-  - DOMAIN-SUFFIX,modelcontextprotocol.io,CLAUDE
-  - DOMAIN-SUFFIX,modelcontextprotocol.com,CLAUDE
-  - DOMAIN-SUFFIX,modelcontextprotocol.net,CLAUDE
-  - DOMAIN-SUFFIX,modelcontextprotocol.org,CLAUDE
-  - DOMAIN,anthropic.auth0.com,CLAUDE
+  claude:
+    type: inline
+    behavior: classical
+    payload:
+      - DOMAIN-SUFFIX,anthropic.com
+      - DOMAIN-SUFFIX,anthropic.com.cn
+      - DOMAIN-SUFFIX,claude.ai
+      - DOMAIN-SUFFIX,claude.app
+      - DOMAIN-SUFFIX,claude.com
+      - DOMAIN-SUFFIX,claude.new
+      - DOMAIN-SUFFIX,claude.site
+      - DOMAIN-SUFFIX,clau.de
+      - DOMAIN-SUFFIX,claudeusercontent.com
+      - DOMAIN-SUFFIX,claudemcpcontent.com
+      - DOMAIN-SUFFIX,claudemcpclient.com
+      - DOMAIN-SUFFIX,claudepages.dev
+      - DOMAIN-SUFFIX,claudestudio.com
+      - DOMAIN-SUFFIX,antspace.dev
+      - DOMAIN-SUFFIX,modelcontextprotocol.io
+      - DOMAIN-SUFFIX,modelcontextprotocol.com
+      - DOMAIN-SUFFIX,modelcontextprotocol.net
+      - DOMAIN-SUFFIX,modelcontextprotocol.org
+      - DOMAIN,anthropic.auth0.com
 
-  # Network
-  - IP-CIDR,160.79.104.0/21,CLAUDE,no-resolve
-  - IP-CIDR6,2607:6bc0::/32,CLAUDE,no-resolve
-  - IP-ASN,399358,CLAUDE,no-resolve
+      # Network
+      - IP-CIDR,160.79.104.0/21,no-resolve
+      - IP-CIDR6,2607:6bc0::/32,no-resolve
+      - IP-ASN,399358,no-resolve
+
+rules:
+  - RULE-SET,copilot,COPILOT
+  - RULE-SET,openai,OPENAI
+  - RULE-SET,claude,CLAUDE
