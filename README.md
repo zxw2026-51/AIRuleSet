@@ -9,6 +9,35 @@
 
 - 使用前需添加节点（`proxies` 或 `proxy-providers`），或将 `proxy-groups`、`rule-providers` 和 `rules` 合并进已有配置。
 - 合并时把 `RULE-SET` 规则放在原有规则之前。
-- 修改规则时请同步更新两个文件。
+- 修改规则时请同步更新 `ai_rules.qx.list`、`ai_rules.clash.yaml` 和对应的单独规则集。
+
+`copilot.yaml`、`openai.yaml`、`claude.yaml` 是只含 `payload` 的规则集，可在 mihomo 中按 URL 引用：
+
+```yaml
+rule-providers:
+  copilot:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/zxw2026-51/AIRuleSet/main/copilot.yaml
+    path: ./ruleset/copilot.yaml
+    interval: 86400
+  openai:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/zxw2026-51/AIRuleSet/main/openai.yaml
+    path: ./ruleset/openai.yaml
+    interval: 86400
+  claude:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/zxw2026-51/AIRuleSet/main/claude.yaml
+    path: ./ruleset/claude.yaml
+    interval: 86400
+
+rules:
+  - RULE-SET,copilot,COPILOT
+  - RULE-SET,openai,OPENAI
+  - RULE-SET,claude,CLAUDE
+```
 
 部分域名参考 [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules)。
