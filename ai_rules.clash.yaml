@@ -109,6 +109,3 @@ rules:
   - IP-CIDR,160.79.104.0/21,CLAUDE,no-resolve
   - IP-CIDR6,2607:6bc0::/32,CLAUDE,no-resolve
   - IP-ASN,399358,CLAUDE,no-resolve
-
-  # 其余流量直连；合并进已有配置时删除此行
-  - MATCH,DIRECT
