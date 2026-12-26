@@ -9,7 +9,7 @@
 
 - 使用前需添加节点（`proxies` 或 `proxy-providers`），或将 `proxy-groups`、`rule-providers` 和 `rules` 合并进已有配置。
 - 合并时把 `RULE-SET` 规则放在原有规则之前。
-- 修改规则时请同步更新 `ai_rules.qx.list`、`ai_rules.clash.yaml`、`ai_rules.surge.dconf` 和对应的单独规则集。
+- 修改规则时请同步更新 `ai_rules.qx.list`、`ai_rules.clash.yaml` 和对应的单独规则集（`*.yaml`、`*.surge.list`）。
 
 `copilot.yaml`、`openai.yaml`、`claude.yaml` 是只含 `payload` 的规则集，可在 mihomo 中按 URL 引用：
 
@@ -40,20 +40,16 @@ rules:
   - RULE-SET,claude,CLAUDE
 ```
 
-`ai_rules.surge.dconf` 是 Surge 规则文件，只含 `COPILOT`、`OPENAI`、`CLAUDE` 三个内联规则集。在主配置中引用：
+`copilot.surge.list`、`openai.surge.list`、`claude.surge.list` 是 Surge 规则集，可按 URL 引用：
 
 ```ini
-[Ruleset *]
-#!include https://raw.githubusercontent.com/zxw2026-51/AIRuleSet/main/ai_rules.surge.dconf
-
 [Rule]
-RULE-SET,COPILOT,COPILOT
-RULE-SET,OPENAI,OPENAI
-RULE-SET,CLAUDE,CLAUDE
+RULE-SET,https://raw.githubusercontent.com/zxw2026-51/AIRuleSet/main/copilot.surge.list,COPILOT
+RULE-SET,https://raw.githubusercontent.com/zxw2026-51/AIRuleSet/main/openai.surge.list,OPENAI
+RULE-SET,https://raw.githubusercontent.com/zxw2026-51/AIRuleSet/main/claude.surge.list,CLAUDE
 ```
 
 - 第三列是你的策略组名，可按需修改。
 - 将 `RULE-SET` 行放在原有规则之前。
-- 需要支持 `[Ruleset *]` 引用的较新版本 Surge。
 
 部分域名参考 [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules)。
