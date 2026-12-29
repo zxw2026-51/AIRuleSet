@@ -1,0 +1,24 @@
+HOST-SUFFIX,anthropic.com,CLAUDE
+HOST-SUFFIX,anthropic.com.cn,CLAUDE
+HOST-SUFFIX,claude.ai,CLAUDE
+HOST-SUFFIX,claude.app,CLAUDE
+HOST-SUFFIX,claude.com,CLAUDE
+HOST-SUFFIX,claude.new,CLAUDE
+HOST-SUFFIX,claude.site,CLAUDE
+HOST-SUFFIX,clau.de,CLAUDE
+HOST-SUFFIX,claudeusercontent.com,CLAUDE
+HOST-SUFFIX,claudemcpcontent.com,CLAUDE
+HOST-SUFFIX,claudemcpclient.com,CLAUDE
+HOST-SUFFIX,claudepages.dev,CLAUDE
+HOST-SUFFIX,claudestudio.com,CLAUDE
+HOST-SUFFIX,antspace.dev,CLAUDE
+HOST-SUFFIX,modelcontextprotocol.io,CLAUDE
+HOST-SUFFIX,modelcontextprotocol.com,CLAUDE
+HOST-SUFFIX,modelcontextprotocol.net,CLAUDE
+HOST-SUFFIX,modelcontextprotocol.org,CLAUDE
+HOST,anthropic.auth0.com,CLAUDE
+
+# Network
+IP-CIDR,160.79.104.0/21,CLAUDE,no-resolve
+IP6-CIDR,2607:6bc0::/32,CLAUDE,no-resolve
+IP-ASN,399358,CLAUDE,no-resolve
