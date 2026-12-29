@@ -1,0 +1,6 @@
+HOST-SUFFIX,github.com,COPILOT
+HOST-SUFFIX,githubcopilot.com,COPILOT
+HOST-SUFFIX,githubusercontent.com,COPILOT
+HOST-SUFFIX,githubassets.com,COPILOT
+HOST,default.exp-tas.com,COPILOT
+HOST-WILDCARD,production-copilot-host*.webpubsub.azure.com,COPILOT
